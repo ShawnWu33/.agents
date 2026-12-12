@@ -51,7 +51,7 @@ Claude-specific notes can go there, below the import.
 - **Add a skill:** put it in `~/.agents/skills/<name>/SKILL.md`, then run `install.sh` so Claude
   Code gets its link. The other agents pick it up on their own.
 - **Remove a skill:** delete its folder and run `install.sh`; it prunes the dead Claude link.
-- **Refer to skills by name** in `AGENTS.md` (“use the `herdr` skill”), never by path: each agent
+- **Refer to skills by name** in `AGENTS.md` (“use the `rex` skill”), never by path: each agent
   finds skills in different folders.
 
 ## Notes
@@ -66,12 +66,10 @@ Claude-specific notes can go there, below the import.
 
 ## Included skills
 
-- `herdr`: coordinate agents through Herdr's `hc` CLI. From
-  [binbandit/bin-stack](https://github.com/binbandit/bin-stack/tree/main/skills/herdr). Codex
-  also needs bin-stack's `codex/rules/herdr.rules` to run `hc` inside its sandbox.
-- `orchestrate`: act as orchestrator for a multi-PR plan: split it into work pieces, fan them out
-  to sub-agents over `hc` (one worktree and PR each), share the e2e slot, review, squash-merge in
-  dependency order and report. Builds on `herdr`.
+- `rex`: drive the Rex terminal multiplexer (sessions, tabs, panes, commands, other machines)
+  through its `rex` CLI. A stub from `rex skill setup`: it loads the guide from the installed
+  `rex`, so it stays current as Rex updates. Run `rex skill setup` to also add Rex's
+  session-start hooks to Claude Code and Codex.
 - `no-comments` (run it as `/no-comments`): starts the `comment-sicko` subagent to strip
   comments from the current diff, then fixes what it flags. Uses `why` and `architect`. From
   Cursor's [pstack](https://github.com/cursor/plugins/tree/main/pstack) plugin, along with:
